@@ -1,0 +1,32 @@
+import itertools
+
+
+def tsp(dist):
+    n = len(dist)
+    start = 0
+    cities = list(range(1, n))
+
+    min_cost = float("inf")
+    best_path = None
+
+    for perm in itertools.permutations(cities):
+        path = (start,) + perm + (start,)
+        cost = sum(dist[path[i]][path[i + 1]] for i in range(n))
+        if cost < min_cost:
+            min_cost = cost
+            best_path = path
+
+    return min_cost, best_path
+
+
+# Distance matrix between 4 cities
+dist_matrix = [
+    [0,  10, 15, 20],
+    [10, 0,  35, 25],
+    [15, 35, 0,  30],
+    [20, 25, 30, 0],
+]
+
+cost, route = tsp(dist_matrix)
+print("Minimum cost:", cost)
+print("Best route:", route)
